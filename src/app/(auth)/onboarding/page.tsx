@@ -16,7 +16,6 @@ export default async function OnboardingPage() {
       defaults={{
         chesscomUsername: profile?.chesscomUsername ?? null,
         lichessUsername: profile?.lichessUsername ?? null,
-        selfRating: profile?.selfRating ?? null,
         preferredFormats: safeJsonArray(profile?.preferredFormats ?? "[]"),
         goals: safeJsonArray(profile?.goals ?? "[]"),
         playsMostly: profile?.playsMostly ?? null,

@@ -11,6 +11,8 @@ export const registerSchema = z.object({
   name: z.string().trim().min(2, "Enter your name").max(60, "Name is too long"),
   email: emailSchema,
   password: passwordSchema,
+  chesscomUsername: z.string().trim().max(50).optional(),
+  lichessUsername: z.string().trim().max(50).optional(),
 });
 
 export const loginSchema = z.object({

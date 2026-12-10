@@ -295,6 +295,8 @@ export function parsePgnGame(raw: string, options: ParseOptions = {}): ParsedGam
 
   const history = chess.history({ verbose: true });
   if (history.length === 0) {
+    // Games with no moves (aborted, unplayed) are not useful for analysis.
+    // Throw a specific error that callers can handle gracefully.
     throw new Error("PGN contains no moves");
   }
 

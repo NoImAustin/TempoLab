@@ -31,6 +31,7 @@ export function Chessboard({
   interactive = false,
   allowBothSides = false,
   onMove,
+  onSquareClick,
   lastMove = null,
   highlightSquares = [],
   hintSquares = [],
@@ -51,6 +52,7 @@ export function Chessboard({
    */
   allowBothSides?: boolean;
   onMove?: (move: BoardMove) => void;
+  onSquareClick?: (square: string) => void;
   lastMove?: { from: string; to: string } | null;
   highlightSquares?: string[];
   hintSquares?: string[];
@@ -183,6 +185,9 @@ export function Chessboard({
       return;
     }
     if (!interactive) return;
+
+    // Call onSquareClick if provided (for position memory mode etc.)
+    onSquareClick?.(square);
 
     // Cancel a stored premove by clicking its origin again; any other click replaces it.
     if (premove) {

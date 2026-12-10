@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/page-header";
-import { GuessTrainer } from "@/components/scorecard/JudgeGuess";
+import { GuessTrainer } from "@/components/scorecard/GuessTrainer";
 
 export const metadata: Metadata = { title: "Guess — Learn" };
 
 export default function GuessPage() {
   return (
     <div className="space-y-5">
-      <PageHeader eyebrow="Learn" title="Guess the move" description="Play through a recorded opening line, both sides, and match the actual game moves." />
+      <PageHeader
+        eyebrow="Learn"
+        title="Guess the Best Move"
+        description="Identify the best move in real chess positions. Mixed modes: tactical shots, positional moves, defensive resources, and endgame technique."
+      />
       <GuessTrainer />
     </div>
   );

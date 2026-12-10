@@ -61,6 +61,7 @@ const NAV_GROUPS: Array<{ label: string; items: NavItem[] }> = [
       { href: "/repertoire", label: "Opening Repertoire", icon: GitBranch },
       { href: "/profile", label: "Chess Profile", icon: UserRoundSearch },
       { href: "/weaknesses", label: "Weaknesses", icon: Crosshair },
+      { href: "/weaknesses-puzzles", label: "Weakness Puzzles", icon: Target },
       { href: "/puzzles", label: "Puzzle Training", icon: Puzzle },
       { href: "/training", label: "Training Center", icon: Dumbbell },
     ],
@@ -69,7 +70,7 @@ const NAV_GROUPS: Array<{ label: string; items: NavItem[] }> = [
     label: "Learn",
     items: [
       { href: "/learn/basics", label: "Basics", icon: BookOpenText },
-      { href: "/learn/lessons", label: "Ideas", icon: Crosshair },
+      { href: "/learn/tactics", label: "Tactics", icon: Crosshair },
       { href: "/mates", label: "Mates", icon: Crown },
       { href: "/learn/endgame", label: "Endgames", icon: Trophy },
       { href: "/learn/vision", label: "Vision", icon: Eye },
@@ -195,13 +196,13 @@ function UserFooter({
   return (
     <div className={cn("border-t border-line/70 p-3", collapsed && "flex flex-col items-center gap-2")}>
       <Link
-        href="/settings"
+        href="/profile"
         onClick={onNavigate}
         className={cn(
           "flex items-center gap-2.5 rounded-lg p-1.5 transition hover:bg-white/[0.035]",
           collapsed ? "justify-center" : "w-full",
         )}
-        title="Account settings"
+        title="Your profile"
       >
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-gold/10 text-[11px] font-semibold text-gold">
           {initials(user.name)}

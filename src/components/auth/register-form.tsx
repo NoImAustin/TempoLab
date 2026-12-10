@@ -63,6 +63,27 @@ export function RegisterForm() {
             minLength={8}
           />
         </Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Chess.com username (optional)" htmlFor="chesscomUsername">
+            <Input
+              id="chesscomUsername"
+              name="chesscomUsername"
+              placeholder="e.g. Hikaru"
+              autoComplete="off"
+            />
+          </Field>
+          <Field label="Lichess username (optional)" htmlFor="lichessUsername">
+            <Input
+              id="lichessUsername"
+              name="lichessUsername"
+              placeholder="e.g. DrNykterstein"
+              autoComplete="off"
+            />
+          </Field>
+        </div>
+        <p className="text-[10.5px] leading-relaxed text-muted/70">
+          Adding usernames here will pre-fill your connected accounts. You can always add or change them later in Settings.
+        </p>
         <Button type="submit" className="mt-1 w-full" size="lg" disabled={pending}>
           {pending ? "Creating workspace…" : "Create account"}
           {!pending && <ArrowRight className="h-4 w-4" />}

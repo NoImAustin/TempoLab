@@ -43,7 +43,6 @@ export function AccountSettingsForm({
     email: string;
     chesscomUsername: string;
     lichessUsername: string;
-    selfRating: string;
     goals: string;
   };
 }) {
@@ -81,21 +80,6 @@ export function AccountSettingsForm({
           />
         </Field>
       </div>
-      <Field
-        label="Self-reported rating"
-        htmlFor="settings-rating"
-        hint="Shown on your profile but never mixed into imported rating history."
-      >
-        <Input
-          id="settings-rating"
-          name="selfRating"
-          type="number"
-          min={100}
-          max={3500}
-          defaultValue={defaults.selfRating}
-          placeholder="Not set"
-        />
-      </Field>
       <Field
         label="Goals"
         htmlFor="settings-goals"

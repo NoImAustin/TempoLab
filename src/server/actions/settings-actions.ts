@@ -22,7 +22,6 @@ export async function updateAccountAction(
   const email = field(formData, "email").toLowerCase();
   const chesscomUsername = field(formData, "chesscomUsername").replace(/^@/, "");
   const lichessUsername = field(formData, "lichessUsername").replace(/^@/, "");
-  const ratingRaw = field(formData, "selfRating");
   const goalsRaw = field(formData, "goals");
 
   if (name.length < 2) return { error: "Enter a display name." };
@@ -35,7 +34,6 @@ export async function updateAccountAction(
     return { error: "Another account already uses that email." };
   }
 
-  const rating = ratingRaw ? Number.parseInt(ratingRaw, 10) : null;
   const goals = goalsRaw
     .split(",")
     .map((g) => g.trim())
@@ -51,10 +49,6 @@ export async function updateAccountAction(
       .set({
         chesscomUsername: chesscomUsername || null,
         lichessUsername: lichessUsername || null,
-        selfRating:
-          rating !== null && Number.isFinite(rating)
-            ? Math.min(3500, Math.max(100, rating))
-            : null,
         goals: JSON.stringify(goals),
         updatedAt: new Date(),
       })

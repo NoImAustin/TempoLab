@@ -18,7 +18,6 @@ export function OnboardingForm({
   defaults?: {
     chesscomUsername: string | null;
     lichessUsername: string | null;
-    selfRating: number | null;
     preferredFormats: string[];
     goals: string[];
     playsMostly: string | null;
@@ -98,21 +97,6 @@ export function OnboardingForm({
               />
             </Field>
           </div>
-          <Field
-            label="Approximate rating"
-            htmlFor="selfRating"
-            hint="Self-reported. It will never be mixed into imported rating history."
-          >
-            <Input
-              id="selfRating"
-              name="selfRating"
-              type="number"
-              min={100}
-              max={3500}
-              placeholder="e.g. 1450"
-              defaultValue={defaults?.selfRating ?? ""}
-            />
-          </Field>
           <p className="text-[10.5px] leading-relaxed text-muted/70">
             Adding usernames here does not connect an account or import games. Validation and
             syncing happen on the Connected Accounts page.

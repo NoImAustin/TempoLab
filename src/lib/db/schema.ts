@@ -333,6 +333,27 @@ export const trainingGoals = sqliteTable(
   (t) => [index("training_goals_user_idx").on(t.userId)],
 );
 
+export const visionScores = sqliteTable(
+  "vision_scores",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    mode: text("mode", { enum: ["1min", "3min", "survival"] }).notNull(),
+    score: integer("score").notNull(),
+    createdAt: timestamp("created_at")
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [
+    index("vision_scores_user_mode_idx").on(t.userId, t.mode),
+    index("vision_scores_user_created_idx").on(t.userId, t.createdAt),
+  ],
+);
+
+export type VisionScore = typeof visionScores.$inferSelect;
+
 export type User = typeof users.$inferSelect;
 export type Profile = typeof profiles.$inferSelect;
 export type Game = typeof games.$inferSelect;

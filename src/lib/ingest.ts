@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { games, puzzles } from "@/lib/db/schema";
+import { games, puzzles, repertoireLines, repertoires } from "@/lib/db/schema";
 import {
   parsePgnGame,
   scanMateOpportunities,
@@ -13,6 +13,7 @@ import {
   resultForPlayer,
   type PlayerColor,
 } from "@/lib/chess-utils";
+import { detectOpeningFromMoves, type OpeningMatch } from "@/lib/opening-detection";
 
 export type IngestSource = "chesscom" | "lichess" | "pgn" | "manual" | "sample";
 
@@ -80,8 +81,13 @@ export async function ingestPgnText(options: IngestOptions): Promise<IngestOutco
         scanMates: false,
       });
     } catch (error) {
-      outcome.failed += 1;
       const message = error instanceof Error ? error.message : "Invalid PGN";
+      // Skip games with no moves (aborted/unplayed) silently - they're not useful for analysis
+      if (message === "PGN contains no moves") {
+        outcome.duplicates += 1; // Count as duplicate to avoid inflating "failed" count
+        continue;
+      }
+      outcome.failed += 1;
       outcome.errors.push(`Game ${index + 1}: ${message}`);
       continue;
     }
@@ -166,6 +172,75 @@ export async function ingestPgnText(options: IngestOptions): Promise<IngestOutco
               .onConflictDoNothing()
               .run();
           }
+        }
+
+        // Auto-detect opening and update repertoire
+        try {
+          const gameMoves = parsed.rawPgn.split(/\s+/).filter((m) => m && m.match(/^\d+\./) === null && m.length > 0);
+          const openingMatch = detectOpeningFromMoves(gameMoves);
+          
+          if (openingMatch && color) {
+            const repertoireColor = color;
+            const repertoireName = `${openingMatch.name} (${repertoireColor === "white" ? "White" : "Black"})`;
+            
+            // Find or create repertoire
+            let repertoire = await tx
+              .select()
+              .from(repertoires)
+              .where(and(
+                eq(repertoires.userId, options.userId),
+                eq(repertoires.color, repertoireColor),
+                eq(repertoires.name, repertoireName)
+              ))
+              .get();
+
+            if (!repertoire) {
+              const repertoireId = crypto.randomUUID();
+              await tx.insert(repertoires).values({
+                id: repertoireId,
+                userId: options.userId,
+                name: repertoireName,
+                color: repertoireColor,
+                description: `Auto-detected from ${openingMatch.name} games`,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+              });
+              repertoire = { id: repertoireId, userId: options.userId, name: repertoireName, color: repertoireColor, description: `Auto-detected from ${openingMatch.name} games`, createdAt: new Date(), updatedAt: new Date() };
+            }
+
+            // Check if line exists
+            const movesString = openingMatch.moves.join(" ");
+            let line = await tx
+              .select()
+              .from(repertoireLines)
+              .where(and(
+                eq(repertoireLines.repertoireId, repertoire!.id),
+                eq(repertoireLines.moves, movesString)
+              ))
+              .get();
+
+            if (!line) {
+              await tx.insert(repertoireLines).values({
+                id: crypto.randomUUID(),
+                repertoireId: repertoire!.id,
+                userId: options.userId,
+                name: openingMatch.name,
+                moves: movesString,
+                fenStart: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                eco: openingMatch.eco,
+                openingName: openingMatch.name,
+                notes: "",
+                attempts: 0,
+                studiedMoves: 0,
+                correctMoves: 0,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+              });
+            }
+          }
+        } catch (repertoireError) {
+          // Silently fail repertoire updates - don't break game import
+          console.warn("Failed to update repertoire:", repertoireError);
         }
 
         return row;

@@ -32,7 +32,6 @@ export default async function SettingsPage() {
   const profileDefaults = profile ?? {
     chesscomUsername: null,
     lichessUsername: null,
-    selfRating: null,
     goals: "[]",
     preferredFormats: "[]",
   };
@@ -68,7 +67,6 @@ export default async function SettingsPage() {
                   email: user.email,
                   chesscomUsername: profileDefaults.chesscomUsername ?? "",
                   lichessUsername: profileDefaults.lichessUsername ?? "",
-                  selfRating: profileDefaults.selfRating ? String(profileDefaults.selfRating) : "",
                   goals: safeJsonArray(profileDefaults.goals).join(", "),
                 }}
               />

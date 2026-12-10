@@ -1,5 +1,5 @@
 export type ScorecardMode =
-  | "lobby" | "learn" | "basics" | "mates" | "tactics" | "lessons" | "analyze"
+  | "lobby" | "learn" | "basics" | "mates" | "tactics" | "analyze"
   | "play" | "openings" | "guess" | "puzzles" | "endgame" | "vision" | "blind" | "setup" | "judge";
 
 export const SCORECARD_MODES: Array<{ mode: ScorecardMode; label: string; tip: string; href: string }> = [
@@ -11,7 +11,7 @@ export const SCORECARD_MODES: Array<{ mode: ScorecardMode; label: string; tip: s
   { mode: "mates", label: "Mates", tip: "Six classic checkmate patterns, one position each.", href: "/mates" },
   { mode: "learn", label: "Learn", tip: "Every skill, your progress, and what to do next.", href: "/learn" },
   { mode: "basics", label: "Basics", tip: "How each piece moves: collect the dots, then knight routes.", href: "/learn/basics" },
-  { mode: "lessons", label: "Ideas", tip: "Ten tactics and endgame ideas, one position each.", href: "/learn/lessons" },
+  { mode: "tactics", label: "Tactics", tip: "Interactive tactical patterns: forks, pins, skewers, discovered attacks, and mates.", href: "/learn/tactics" },
   { mode: "openings", label: "Openings", tip: "Drill named opening lines until they're automatic.", href: "/repertoire" },
   { mode: "endgame", label: "Endgames", tip: "Key endings to win or hold against the engine.", href: "/learn/endgame" },
   { mode: "vision", label: "Vision", tip: "Tap the named square: learn the board's coordinates.", href: "/learn/vision" },
@@ -24,7 +24,7 @@ export const SCORECARD_MODES: Array<{ mode: ScorecardMode; label: string; tip: s
 export const SCORECARD_TAB_GROUPS: Array<{ label: string; modes: ScorecardMode[] }> = [
   { label: "Play", modes: ["lobby", "play", "blind"] },
   { label: "Puzzles", modes: ["tactics", "puzzles", "mates"] },
-  { label: "Learn", modes: ["learn", "basics", "lessons", "openings", "endgame", "vision", "guess", "judge"] },
+  { label: "Learn", modes: ["learn", "basics", "tactics", "openings", "endgame", "vision", "guess", "judge"] },
   { label: "Tools", modes: ["analyze", "setup"] },
 ];
 

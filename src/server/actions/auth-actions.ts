@@ -41,6 +41,8 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
     name: field(formData, "name"),
     email: field(formData, "email"),
     password: field(formData, "password"),
+    chesscomUsername: field(formData, "chesscomUsername"),
+    lichessUsername: field(formData, "lichessUsername"),
   });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Check the form and try again." };
@@ -56,6 +58,9 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
   const userId = crypto.randomUUID();
 
+  const chesscomUsername = parsed.data.chesscomUsername?.replace(/^@/, "") || null;
+  const lichessUsername = parsed.data.lichessUsername?.replace(/^@/, "") || null;
+
   await db.transaction(async (tx) => {
     await tx.insert(users)
       .values({
@@ -65,7 +70,11 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
         passwordHash,
       })
       .run();
-    await tx.insert(profiles).values({ userId }).run();
+    await tx.insert(profiles).values({
+      userId,
+      chesscomUsername,
+      lichessUsername,
+    }).run();
   });
 
   await createSession(userId);
@@ -115,8 +124,6 @@ export async function completeOnboardingAction(
 
   const chesscomUsername = field(formData, "chesscomUsername").replace(/^@/, "") || null;
   const lichessUsername = field(formData, "lichessUsername").replace(/^@/, "") || null;
-  const ratingRaw = field(formData, "selfRating");
-  const rating = ratingRaw ? Number.parseInt(ratingRaw, 10) : null;
   const preferredFormats = formData.getAll("preferredFormats").map(String);
   const goals = formData.getAll("goals").map(String);
   const playsMostly = field(formData, "playsMostly") || null;
@@ -129,10 +136,6 @@ export async function completeOnboardingAction(
     .set({
       chesscomUsername: (chesscomUsername || session.profile?.chesscomUsername) ?? null,
       lichessUsername: (lichessUsername || session.profile?.lichessUsername) ?? null,
-      selfRating:
-        rating !== null && Number.isFinite(rating)
-          ? Math.min(3500, Math.max(100, rating))
-          : session.profile?.selfRating ?? null,
       preferredFormats: JSON.stringify(preferredFormats),
       goals: JSON.stringify(mergedGoals),
       playsMostly: (playsMostly || session.profile?.playsMostly) ?? null,

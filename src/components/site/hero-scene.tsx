@@ -82,20 +82,19 @@ const pieces: PieceDatum[] = (() => {
       seed,
     });
   };
+  // Only back rank pieces (16 total) for performance
   for (let file = 0; file < 8; file += 1) push(BACK_RANK[file], "white", file, 0);
-  for (let file = 0; file < 8; file += 1) push("pawn", "white", file, 1);
   for (let file = 7; file >= 0; file -= 1) push(BACK_RANK[file], "black", file, 7);
-  for (let file = 7; file >= 0; file -= 1) push("pawn", "black", file, 6);
   return list;
 })();
 
-const squares: SquareDatum[] = Array.from({ length: 64 }, (_, i) => {
+const squares: SquareDatum[] = Array.from({ length: 32 }, (_, i) => {
   const file = i % 8;
   const rank = Math.floor(i / 8);
   const seed = hash(i * 2.71 + 1.3);
-  const angle = (i / 64) * TAU * 2.5 + 0.2;
+  const angle = (i / 32) * TAU * 2.5 + 0.2;
   const radius = 2.8 + ((i % 8) / 8) * 2.6 + hash(i) * 0.5;
-  const y = 0.7 + (i / 64) * 5.2 + (i % 4) * 0.2;
+  const y = 0.7 + (i / 32) * 5.2 + (i % 4) * 0.2;
   return {
     light: (file + rank) % 2 === 1,
     base: new THREE.Vector3(file - 3.5, -0.06, 3.5 - rank),
@@ -215,44 +214,35 @@ function ChessStage() {
 
   const materials = useMemo(() => {
     return {
-      ivory: new THREE.MeshPhysicalMaterial({
+      ivory: new THREE.MeshStandardMaterial({
         color: new THREE.Color("#DCD2BC"),
         roughness: 0.55,
         metalness: 0.02,
-        clearcoat: 0.12,
-        clearcoatRoughness: 0.65,
         envMapIntensity: 0.45,
       }),
-      onyx: new THREE.MeshPhysicalMaterial({
+      onyx: new THREE.MeshStandardMaterial({
         color: new THREE.Color("#1A1A1A"),
         roughness: 0.42,
         metalness: 0.18,
-        clearcoat: 0.2,
-        clearcoatRoughness: 0.55,
         envMapIntensity: 0.6,
       }),
       detail: new THREE.MeshStandardMaterial({ color: "#08090A", roughness: 0.5 }),
-      light: new THREE.MeshPhysicalMaterial({
+      light: new THREE.MeshStandardMaterial({
         color: new THREE.Color("#D7CBB0"),
         roughness: 0.45,
         metalness: 0.08,
-        clearcoat: 0.2,
-        clearcoatRoughness: 0.55,
         envMapIntensity: 0.5,
       }),
-      dark: new THREE.MeshPhysicalMaterial({
+      dark: new THREE.MeshStandardMaterial({
         color: new THREE.Color("#25272C"),
         roughness: 0.42,
         metalness: 0.3,
-        clearcoat: 0.3,
-        clearcoatRoughness: 0.5,
         envMapIntensity: 0.65,
       }),
-      rail: new THREE.MeshPhysicalMaterial({
+      rail: new THREE.MeshStandardMaterial({
         color: new THREE.Color("#141519"),
         roughness: 0.26,
         metalness: 0.7,
-        clearcoat: 0.65,
         envMapIntensity: 0.95,
       }),
       base: new THREE.MeshStandardMaterial({
@@ -291,7 +281,7 @@ function ChessStage() {
   }, []);
 
   const dustGeometry = useMemo(() => {
-    const count = 480;
+    const count = 240;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
       const angle = hash(i * 1.7) * TAU;
@@ -306,13 +296,14 @@ function ChessStage() {
   }, []);
 
   const starGeometry = useMemo(() => {
-    const count = 1200;
+    const count = 2000;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
     for (let i = 0; i < count; i += 1) {
       const theta = hash(i * 2.3) * TAU;
       const phi = Math.acos(2 * hash(i * 5.1) - 1);
-      const radius = 40 + hash(i * 9.7) * 60;
+      const radius = 40 + hash(i * 9.7) * 80;
       positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
       positions[i * 3 + 1] = radius * Math.cos(phi);
       positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
@@ -322,10 +313,12 @@ function ChessStage() {
       colors[i * 3] = r;
       colors[i * 3 + 1] = g;
       colors[i * 3 + 2] = b;
+      sizes[i] = 0.08 + hash(i * 17) * 0.15;
     }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
     return geometry;
   }, []);
 
@@ -484,7 +477,7 @@ function ChessStage() {
         intensity={2.2}
         color="#fff7e6"
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[512, 512]}
         shadow-bias={-0.0003}
         shadow-normalBias={0.02}
         shadow-camera-left={-11}
@@ -662,10 +655,10 @@ export default function HeroScene() {
     <ErrorBoundary fallback={<HeroFallbackBoard />}>
       <Canvas
         className="!absolute inset-0"
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         shadows
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        camera={{ fov: 36, near: 0.1, far: 120, position: [0, 6.2, 12] }}
+        camera={{ fov: 36, near: 0.1, far: 80, position: [0, 6.2, 12] }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.0;
