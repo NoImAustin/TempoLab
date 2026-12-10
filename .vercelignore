@@ -1,0 +1,12 @@
+tools
+storage
+temp
+data
+.next
+node_modules
+.vercel
+backups
+.preview
+*.log
+dev-server.out
+dev-server.err

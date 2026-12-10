@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["better-sqlite3"],
   webpack: (config) => {
     // node_modules is a Windows junction to another drive. Next builds entry
     // specifiers with "./" + path.relative(), which becomes "./D:/..." across
