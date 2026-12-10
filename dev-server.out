@@ -1,0 +1,150 @@
+
+> tempolab@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.1.6
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.224:3000
+
+ ✓ Starting...
+ ✓ Ready in 1703ms
+ ○ Compiling / ...
+ ✓ Compiled / in 5.6s (739 modules)
+ GET / 200 in 5922ms
+ ○ Compiling /register ...
+ ✓ Compiled /register in 1646ms (1062 modules)
+ GET / 200 in 1204ms
+ GET /register 307 in 2870ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 2.4s (1865 modules)
+ GET /dashboard 200 in 3399ms
+ GET /register 307 in 37ms
+ GET /dashboard 200 in 84ms
+ GET / 200 in 20ms
+ POST /dashboard 303 in 164ms
+ GET /register 200 in 34ms
+ ✓ Compiled /onboarding in 454ms (1879 modules)
+ GET /onboarding 200 in 587ms
+ POST /register 303 in 893ms
+ GET /dashboard 200 in 46ms
+ POST /onboarding 303 in 137ms
+ ✓ Compiled /games in 364ms (1891 modules)
+ GET /games 200 in 447ms
+ GET /games 200 in 73ms
+ ○ Compiling /sync ...
+ ✓ Compiled /sync in 1016ms (1923 modules)
+ GET /sync 200 in 1172ms
+ POST /sync 200 in 288ms
+ GET /sync 200 in 20ms
+ GET /games 200 in 54ms
+ ○ Compiling /games/[id] ...
+ ✓ Compiled /games/[id] in 979ms (1961 modules)
+ GET /games/f686a890-d557-42d5-ad16-36a8cf6bd308 200 in 1770ms
+ POST /games/f686a890-d557-42d5-ad16-36a8cf6bd308 200 in 152ms
+ GET /games/f686a890-d557-42d5-ad16-36a8cf6bd308 200 in 20ms
+ POST /games/f686a890-d557-42d5-ad16-36a8cf6bd308 200 in 35ms
+ GET /games/f686a890-d557-42d5-ad16-36a8cf6bd308 200 in 22ms
+ ○ Compiling /puzzles ...
+ ✓ Compiled /puzzles in 620ms (1963 modules)
+ GET /puzzles 200 in 738ms
+ ✓ Compiled /weaknesses in 372ms (1964 modules)
+ GET /weaknesses 200 in 512ms
+ ✓ Compiled /analytics in 467ms (1984 modules)
+ GET /analytics 200 in 607ms
+ ○ Compiling /repertoire ...
+ ✓ Compiled /repertoire in 836ms (2099 modules)
+ GET /repertoire 200 in 975ms
+ ✓ Compiled /profile in 448ms (2123 modules)
+ GET /profile 200 in 587ms
+ ✓ Compiled /training in 464ms (2144 modules)
+ GET /training 200 in 619ms
+ ✓ Compiled /accounts in 481ms (2161 modules)
+ GET /accounts 200 in 602ms
+ ✓ Compiled /settings in 499ms (2179 modules)
+ GET /settings 200 in 654ms
+ ○ Compiling /play ...
+ ✓ Compiled /play in 536ms (2200 modules)
+ GET /play 200 in 651ms
+ ✓ Compiled /sync in 479ms (1364 modules)
+ GET /sync 200 in 632ms
+ POST /sync 200 in 120ms
+ POST /sync 200 in 20ms
+ POST /sync 200 in 13ms
+ POST /sync 200 in 13ms
+ POST /sync 200 in 18ms
+ POST /sync 200 in 31ms
+ GET /sync 200 in 24ms
+ ○ Compiling /games ...
+ ✓ Compiled /games in 668ms (1201 modules)
+ GET /games 200 in 853ms
+ GET /play?mode=play 200 in 15ms
+ ○ Compiling /login ...
+ ✓ Compiled /login in 1155ms (2061 modules)
+ GET / 200 in 353ms
+ GET /login 307 in 1526ms
+ GET /games 200 in 580ms
+ ✓ Compiled in 591ms (866 modules)
+ GET / 200 in 39ms
+ GET /dashboard 200 in 644ms
+ GET /dashboard 200 in 566ms
+ GET /games 200 in 64ms
+ GET /dashboard 200 in 87ms
+ GET /login 307 in 30ms
+ GET /dashboard 200 in 51ms
+ GET / 200 in 15ms
+ POST /dashboard 303 in 127ms
+ GET /login 200 in 26ms
+ POST /login 200 in 269ms
+ GET /dashboard 200 in 38ms
+ POST /login 303 in 296ms
+ ○ Compiling /api/export/pgn ...
+ ✓ Compiled /api/export/pgn in 652ms (2051 modules)
+ GET /api/export/pgn 200 in 826ms
+ GET / 200 in 270ms
+ GET /games 200 in 301ms
+ GET /dashboard 200 in 323ms
+ ○ Compiling /api/export/json ...
+ ✓ Compiled /api/export/json in 666ms (2053 modules)
+ GET /api/export/json 200 in 818ms
+ GET / 200 in 141ms
+ GET /games 200 in 162ms
+ GET /dashboard 200 in 853ms
+ GET /dashboard 200 in 84ms
+ GET /dashboard 200 in 33ms
+ GET /api/export/pgn 200 in 9ms
+ GET /api/export/json 200 in 7ms
+ ○ Compiling /learn ...
+ ✓ Compiled /learn in 962ms (2059 modules)
+ GET / 200 in 178ms
+ GET /learn 200 in 1163ms
+ GET /games 200 in 190ms
+ GET /dashboard 200 in 210ms
+ ○ Compiling /mates ...
+ ✓ Compiled /mates in 1022ms (2067 modules)
+ GET /learn 200 in 129ms
+ GET / 200 in 226ms
+ GET /mates 200 in 1262ms
+ GET /games 200 in 237ms
+ GET /dashboard 200 in 257ms
+ ○ Compiling /learn/basics ...
+ ✓ Compiled /learn/basics in 522ms (2075 modules)
+ GET /mates 200 in 89ms
+ GET /learn/basics 200 in 689ms
+ GET / 200 in 158ms
+ GET /games 200 in 170ms
+ GET /dashboard 200 in 185ms
+ ✓ Compiled /learn/vision in 476ms (2080 modules)
+ GET /learn/vision 200 in 647ms
+ GET / 200 in 158ms
+ GET /games 200 in 166ms
+ GET /dashboard 200 in 180ms
+ GET /learn/vision 200 in 22ms
+ GET /games 200 in 55ms
+ GET /learn/vision 200 in 31ms
+ GET /games 200 in 77ms
+ GET /games 200 in 40ms
+ GET /sync 200 in 62ms
+ ○ Compiling /settings ...
+ ✓ Compiled /settings in 806ms (1193 modules)
+ GET /settings 200 in 1054ms
+ GET / 200 in 58ms

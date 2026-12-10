@@ -1,0 +1,69 @@
+"use client";
+
+import { useActionState } from "react";
+import Link from "next/link";
+import { AlertCircle, ArrowRight } from "lucide-react";
+import { loginAction, type FormState } from "@/server/actions/auth-actions";
+import { Button } from "@/components/ui/button";
+import { Field, Input } from "@/components/ui/field";
+
+export function LoginForm() {
+  const [state, formAction, pending] = useActionState<FormState, FormData>(loginAction, null);
+
+  return (
+    <div className="w-full max-w-[380px]">
+      <p className="eyebrow mb-3">Welcome back</p>
+      <h1 className="text-[28px] font-semibold tracking-[-0.02em] text-cream">Sign in</h1>
+      <p className="mt-2 text-[13px] leading-relaxed text-muted">
+        Pick up where you left off — your games, notes and repertoire are waiting.
+      </p>
+
+      <form action={formAction} className="mt-7 space-y-4">
+        {state?.error && (
+          <div className="flex items-start gap-2 rounded-lg border border-negative/25 bg-negative/[0.06] px-3 py-2.5 text-[12px] text-negative">
+            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            {state.error}
+          </div>
+        )}
+        <Field label="Email" htmlFor="email">
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            required
+          />
+        </Field>
+        <Field label="Password" htmlFor="password">
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="••••••••"
+            required
+          />
+        </Field>
+        <Button type="submit" className="mt-1 w-full" size="lg" disabled={pending}>
+          {pending ? "Signing in…" : "Sign in"}
+          {!pending && <ArrowRight className="h-4 w-4" />}
+        </Button>
+      </form>
+
+      <p className="mt-6 text-[12px] text-muted">
+        New to TempoLab?{" "}
+        <Link href="/register" className="font-medium text-gold transition hover:text-gold-bright">
+          Create an account
+        </Link>
+      </p>
+
+      <div className="mt-8 border-t border-line/70 pt-4">
+        <p className="text-[10.5px] leading-relaxed text-muted/80">
+          Local development build. Email-based password recovery is not connected yet; account
+          passwords can be changed from Settings after signing in.
+        </p>
+      </div>
+    </div>
+  );
+}
