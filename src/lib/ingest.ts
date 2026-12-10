@@ -105,8 +105,8 @@ export async function ingestPgnText(options: IngestOptions): Promise<IngestOutco
     const id = crypto.randomUUID();
 
     try {
-      const inserted = db.transaction((tx) => {
-        const row = tx
+      const inserted = await db.transaction(async (tx) => {
+        const row = await tx
           .insert(games)
           .values({
             id,
@@ -149,7 +149,7 @@ export async function ingestPgnText(options: IngestOptions): Promise<IngestOutco
 
         if (mateStats && color && mateStats.puzzles.length > 0) {
           for (const candidate of mateStats.puzzles) {
-            tx.insert(puzzles)
+            await tx.insert(puzzles)
               .values({
                 id: crypto.randomUUID(),
                 userId: options.userId,

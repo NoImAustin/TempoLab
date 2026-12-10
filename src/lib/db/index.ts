@@ -1,22 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
-import Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
+import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 
-const globalForDb = globalThis as unknown as {
-  sqlite?: Database.Database;
-};
-
-const dbPath =
+/**
+ * Database driver: libSQL (works locally with a file and remotely with Turso).
+ * - Local dev: TURSO_DATABASE_URL unset -> file:data/tempolab.db (same DB as before)
+ * - Production (Vercel): TURSO_DATABASE_URL=libsql://... + TURSO_AUTH_TOKEN set
+ */
+const localDbPath =
   process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "tempolab.db");
 
-if (!globalForDb.sqlite) {
-  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-  const sqlite = new Database(dbPath);
-  sqlite.pragma("journal_mode = WAL");
-  sqlite.pragma("foreign_keys = ON");
-  globalForDb.sqlite = sqlite;
+const url = process.env.TURSO_DATABASE_URL ?? `file:${localDbPath}`;
+
+if (url.startsWith("file:")) {
+  fs.mkdirSync(path.dirname(localDbPath), { recursive: true });
 }
 
-export const db = drizzle(globalForDb.sqlite, { schema });
+const client = createClient({
+  url,
+  authToken: process.env.TURSO_AUTH_TOKEN,
+});
+
+export const db = drizzle(client, { schema });

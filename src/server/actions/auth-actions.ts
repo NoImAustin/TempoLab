@@ -56,8 +56,8 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
   const userId = crypto.randomUUID();
 
-  db.transaction((tx) => {
-    tx.insert(users)
+  await db.transaction(async (tx) => {
+    await tx.insert(users)
       .values({
         id: userId,
         email: parsed.data.email,
@@ -65,7 +65,7 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
         passwordHash,
       })
       .run();
-    tx.insert(profiles).values({ userId }).run();
+    await tx.insert(profiles).values({ userId }).run();
   });
 
   await createSession(userId);

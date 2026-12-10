@@ -42,12 +42,12 @@ export async function updateAccountAction(
     .filter((g) => g.length > 0 && g.length <= 80)
     .slice(0, 12);
 
-  await db.transaction((tx) => {
-    tx.update(users)
+  await db.transaction(async (tx) => {
+    await tx.update(users)
       .set({ name, email })
       .where(eq(users.id, session.user.id))
       .run();
-    tx.update(profiles)
+    await tx.update(profiles)
       .set({
         chesscomUsername: chesscomUsername || null,
         lichessUsername: lichessUsername || null,

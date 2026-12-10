@@ -175,8 +175,8 @@ export async function setGameColorAction(input: {
   const playerRating = input.color === "white" ? parsed.whiteRating : parsed.blackRating;
   const mateStats = parsed.mateStats;
 
-  db.transaction((tx) => {
-    tx.update(games)
+  await db.transaction(async (tx) => {
+    await tx.update(games)
       .set({
         playerColor: input.color,
         result,
@@ -193,7 +193,7 @@ export async function setGameColorAction(input: {
 
     if (mateStats) {
       for (const candidate of mateStats.puzzles) {
-        tx.insert(puzzles)
+        await tx.insert(puzzles)
           .values({
             id: crypto.randomUUID(),
             userId: session.user.id,

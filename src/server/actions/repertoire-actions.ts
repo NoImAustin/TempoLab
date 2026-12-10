@@ -166,8 +166,8 @@ export async function recordRepertoirePracticeAction(input: {
   const correct = Math.max(0, Math.min(total, Math.floor(input.correctMoves)));
   if (total === 0) return { ok: false };
 
-  db.transaction((tx) => {
-    tx.update(repertoireLines)
+  await db.transaction(async (tx) => {
+    await tx.update(repertoireLines)
       .set({
         attempts: sql`${repertoireLines.attempts} + 1`,
         studiedMoves: sql`${repertoireLines.studiedMoves} + ${total}`,
@@ -177,7 +177,7 @@ export async function recordRepertoirePracticeAction(input: {
       })
       .where(eq(repertoireLines.id, line.id))
       .run();
-    tx.insert(repertoireAttempts)
+    await tx.insert(repertoireAttempts)
       .values({
         id: crypto.randomUUID(),
         lineId: line.id,
