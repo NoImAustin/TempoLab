@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export type PieceSetId = "classic" | "cartoon" | "flat" | "ink" | "marble" | "wood" | "neon";
 
 export const PIECE_SETS: Array<{ id: PieceSetId; label: string; file: string }> = [
-  { id: "classic", label: "Classic (your sheet)", file: "" },
+  { id: "classic", label: "Classic (Chess.com)", file: "" },
   { id: "cartoon", label: "Cartoon", file: "" },
   { id: "flat", label: "Flat", file: "flat.png" },
   { id: "ink", label: "Ink", file: "ink.png" },
