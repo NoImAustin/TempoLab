@@ -50,8 +50,8 @@ const PIECE_LESSONS: PieceLesson[] = [
       {
         id: "pawn-1",
         title: "Two-Square Advance",
-        instruction: "Move your pawn forward two squares from its starting position!",
-        fen: "4k3/8/8/8/3P4/8/8/4K3 w - - 0 1",
+        instruction: "Move your pawn forward from its starting position — one or two squares!",
+        fen: "4k3/8/8/8/8/8/3P4/4K3 w - - 0 1",
         pieceSquare: "d2",
         pieceColor: "w",
         targetSquares: ["d3", "d4"],
@@ -77,7 +77,7 @@ const PIECE_LESSONS: PieceLesson[] = [
         id: "pawn-3",
         title: "Diagonal Capture",
         instruction: "Capture the black pawn diagonally!",
-        fen: "4k3/8/8/3p4/3P4/8/8/4K3 w - - 0 1",
+        fen: "4k3/8/8/4p3/3P4/8/8/4K3 w - - 0 1",
         pieceSquare: "d4",
         pieceColor: "w",
         targetSquares: ["e5"],
@@ -130,12 +130,12 @@ const PIECE_LESSONS: PieceLesson[] = [
         title: "Vertical Movement",
         instruction: "Now move the rook vertically to the top rank!",
         fen: "4k3/8/3R4/8/8/8/8/4K3 w - - 0 1",
-        pieceSquare: "d5",
+        pieceSquare: "d6",
         pieceColor: "w",
-        targetSquares: ["d6", "d7", "d8"],
+        targetSquares: ["d7", "d8"],
         feedback: {
           correct: "Great! Rooks also move vertically along files.",
-          incorrect: "Rooks move along files (columns) too. Try d6, d7, or d8.",
+          incorrect: "Rooks move along files (columns) too. Try d7 or d8.",
         },
       },
       {
@@ -145,13 +145,13 @@ const PIECE_LESSONS: PieceLesson[] = [
         fen: "4k3/8/8/3b4/3R4/8/8/4K3 w - - 0 1",
         pieceSquare: "d4",
         pieceColor: "w",
-        targetSquares: ["d6"],
+        targetSquares: ["d5"],
         isCapture: true,
-        capturedPieceSquare: "d6",
+        capturedPieceSquare: "d5",
         capturedPieceType: "b",
         feedback: {
           correct: "Excellent! Rooks capture by landing on the enemy piece's square.",
-          incorrect: "Rooks capture by moving onto the enemy piece's square. The bishop is on d6.",
+          incorrect: "Rooks capture by moving onto the enemy piece's square. The bishop is on d5.",
         },
       },
     ],
@@ -231,7 +231,7 @@ const PIECE_LESSONS: PieceLesson[] = [
         id: "knight-2",
         title: "Capture",
         instruction: "Capture the black pawn!",
-        fen: "4k3/8/8/3p4/3N4/8/8/4K3 w - - 0 1",
+        fen: "4k3/8/4p3/8/3N4/8/8/4K3 w - - 0 1",
         pieceSquare: "d4",
         pieceColor: "w",
         targetSquares: ["e6"],
@@ -247,7 +247,7 @@ const PIECE_LESSONS: PieceLesson[] = [
         id: "knight-3",
         title: "Jumping Over Pieces",
         instruction: "Jump over the pawns to capture the bishop!",
-        fen: "4k3/8/8/3b4/3N1p2/2pP4/8/4K3 w - - 0 1",
+        fen: "4k3/8/8/5b2/3Npp2/2pP4/8/4K3 w - - 0 1",
         pieceSquare: "d4",
         pieceColor: "w",
         targetSquares: ["f5"],
@@ -301,13 +301,13 @@ const PIECE_LESSONS: PieceLesson[] = [
         fen: "4k3/8/8/3r4/3Q4/8/8/4K3 w - - 0 1",
         pieceSquare: "d4",
         pieceColor: "w",
-        targetSquares: ["d6"],
+        targetSquares: ["d5"],
         isCapture: true,
-        capturedPieceSquare: "d6",
+        capturedPieceSquare: "d5",
         capturedPieceType: "r",
         feedback: {
           correct: "Excellent! The queen captures by landing on the enemy piece.",
-          incorrect: "The rook is on d6, straight up the file from your queen.",
+          incorrect: "The rook is on d5, straight up the file from your queen.",
         },
       },
     ],
@@ -351,14 +351,14 @@ const PIECE_LESSONS: PieceLesson[] = [
       {
         id: "king-3",
         title: "Checkmate!",
-        instruction: "The black king is trapped! This is checkmate.",
-        fen: "4k3/8/8/8/3K4/8/8/8 w - - 0 1",
-        pieceSquare: "e8",
-        pieceColor: "b",
-        targetSquares: [],
+        instruction: "Your king on f6 supports the queen — move the queen to g7 for checkmate!",
+        fen: "7k/7p/5KQ1/8/8/8/8/8 w - - 0 1",
+        pieceSquare: "g6",
+        pieceColor: "w",
+        targetSquares: ["g7"],
         feedback: {
-          correct: "Checkmate! The king has no legal escape squares.",
-          incorrect: "This is checkmate. The black king on e8 is attacked and has no safe squares.",
+          correct: "Checkmate! Qg7# — the black king has no legal escape squares, and the queen is protected by your king.",
+          incorrect: "Move the queen from g6 to g7. It is protected by the king on f6, so the black king cannot capture it and has no escape.",
         },
       },
     ],
@@ -374,6 +374,7 @@ export function BasicsCourse() {
   const [completedPieces, setCompletedPieces] = useState<Set<PieceKey>>(new Set());
   const [showIntro, setShowIntro] = useState(true);
   const [feedback, setFeedback] = useState<{ type: "correct" | "incorrect"; message: string } | null>(null);
+  const [phaseCorrect, setPhaseCorrect] = useState(false);
 
   const currentPiece = PIECE_LESSONS.find((p) => p.key === PIECE_ORDER[pieceIndex])!;
   const currentPhase = currentPiece.phases[phaseIndex];
@@ -386,39 +387,44 @@ export function BasicsCourse() {
   const phaseId = `${currentPiece.key}-${phaseIndex}`;
 
   const handleMove = useCallback((move: { from: Square; to: Square }) => {
-    if (!currentPhase || phaseId === "king-3") return;
-
+    if (!currentPhase || phaseCorrect) return;
+    // Must move the lesson piece itself.
+    if (move.from !== currentPhase.pieceSquare) {
+      setFeedback({ type: "incorrect", message: `Click the ${currentPiece.name.toLowerCase()} on ${currentPhase.pieceSquare} first, then a highlighted square.` });
+      setTimeout(() => setFeedback(null), 2000);
+      return;
+    }
     const isCorrect = currentPhase.targetSquares.includes(move.to);
     const phaseKey = `${currentPiece.key}-${phaseIndex}`;
 
     if (isCorrect) {
       setFeedback({ type: "correct", message: currentPhase.feedback?.correct || "Correct!" });
       setCompletedPhases((prev) => new Set(prev).add(phaseKey));
-
-      setTimeout(() => {
-        if (isLastPhase) {
-          setCompletedPieces((prev) => new Set(prev).add(currentPiece.key));
-          if (isLastPiece) {
-            // Course completed!
-          } else {
-            setPieceIndex((i) => i + 1);
-            setPhaseIndex(0);
-          }
-        } else {
-          setPhaseIndex((i) => i + 1);
-        }
-        setFeedback(null);
-      }, 1500);
+      setPhaseCorrect(true);
     } else {
       setFeedback({ type: "incorrect", message: currentPhase.feedback?.incorrect || "Try again!" });
-      setTimeout(() => setFeedback(null), 2000);
+      setTimeout(() => setFeedback(null), 2500);
     }
-  }, [currentPhase, currentPiece, phaseId, phaseIndex, isLastPhase, isLastPiece]);
+  }, [currentPhase, currentPiece, phaseIndex, phaseCorrect]);
+
+  const goNext = useCallback(() => {
+    setFeedback(null);
+    setPhaseCorrect(false);
+    if (isLastPhase) {
+      setCompletedPieces((prev) => new Set(prev).add(currentPiece.key));
+      if (!isLastPiece) {
+        setPieceIndex((i) => i + 1);
+        setPhaseIndex(0);
+      }
+    } else {
+      setPhaseIndex((i) => i + 1);
+    }
+  }, [isLastPhase, isLastPiece, currentPiece.key]);
 
   const fen = useMemo(() => currentPhase?.fen ?? currentPiece.phases[0].fen, [currentPhase, currentPiece]);
 
   const legalTargets = useMemo(() => {
-    if (!currentPhase || phaseId === "king-3") return new Map();
+    if (!currentPhase) return new Map();
     const map = new Map<string, { promotions: string[] }>();
     try {
       const position = new Chess(fen);
@@ -438,6 +444,8 @@ export function BasicsCourse() {
     if (completedPieces.has(PIECE_ORDER[pieceIdx]) || pieceIdx === pieceIndex) {
       setPieceIndex(pieceIdx);
       setPhaseIndex(phaseIdx);
+      setPhaseCorrect(false);
+      setFeedback(null);
     }
   };
 
@@ -448,11 +456,11 @@ export function BasicsCourse() {
           <Target className="h-16 w-16 mx-auto text-gold mb-4" />
           <h1 className="font-display text-3xl font-semibold text-cream">Welcome to Learn Chess!</h1>
           <p className="mt-3 text-[14px] leading-relaxed text-cream/80 max-w-[500px] mx-auto">
-            Here, you&apos;ll learn how every chess piece moves, captures, and interacts with the board.
+            Hi! Welcome to the Learn Chess section. Here, you&apos;ll learn how every chess piece moves, captures, and interacts with the board.
             We&apos;ll start with the pawn and work our way up to the king.
           </p>
           <div className="mt-6 space-y-2 text-left max-w-[400px] mx-auto text-[13px] text-muted">
-            <p className="flex gap-2"><span className="text-gold">▸</span> 6 pieces, 20 interactive lessons</p>
+            <p className="flex gap-2"><span className="text-gold">▸</span> 6 pieces, 19 interactive lessons</p>
             <p className="flex gap-2"><span className="text-gold">▸</span> Green highlights show legal moves</p>
             <p className="flex gap-2"><span className="text-gold">▸</span> Immediate feedback on every move</p>
             <p className="flex gap-2"><span className="text-gold">▸</span> Progress tracked automatically</p>
@@ -477,7 +485,7 @@ export function BasicsCourse() {
             interactive
             onMove={handleMove}
             highlightSquares={Array.from(legalTargets.keys())}
-            hintSquares={phaseId === "king-3" ? [] : currentPhase?.targetSquares ?? []}
+            hintSquares={currentPhase?.targetSquares ?? []}
             ariaLabel={`${currentPiece.name} — ${currentPhase?.title}`}
           />
           {feedback && (
@@ -492,13 +500,9 @@ export function BasicsCourse() {
               {feedback.message}
             </div>
           )}
-          {phaseId === "king-3" && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm rounded-xl">
-              <div className="text-center p-6">
-                <XCircle className="h-16 w-16 mx-auto text-negative mb-3" />
-                <p className="text-xl font-semibold text-cream">Checkmate!</p>
-                <p className="text-muted mt-1">The black king has no legal escape squares.</p>
-              </div>
+          {phaseCorrect && currentPiece.key === "king" && isLastPhase && (
+            <div className="pointer-events-none absolute inset-x-0 top-4 flex justify-center">
+              <p className="rounded-lg bg-gold px-4 py-2 font-display text-lg font-bold text-black shadow-soft">Checkmate! The king has no legal escape.</p>
             </div>
           )}
         </div>
@@ -540,6 +544,38 @@ export function BasicsCourse() {
               <p className="font-medium text-cream">{currentPhase.title}</p>
               <p className="mt-1 text-[12px] text-muted">{currentPhase.instruction}</p>
             </div>
+          )}
+
+          {feedback && (
+            <div
+              className={cn(
+                "mt-3 flex items-start gap-2 rounded-lg border p-3 text-[13px]",
+                feedback.type === "correct"
+                  ? "border-positive/40 bg-positive/10 text-cream"
+                  : "border-negative/40 bg-negative/10 text-cream",
+              )}
+            >
+              {feedback.type === "correct" ? (
+                <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-positive" />
+              ) : (
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-negative" />
+              )}
+              <span>{feedback.message}</span>
+            </div>
+          )}
+
+          {phaseCorrect && !(isLastPhase && isLastPiece) && (
+            <Button className="mt-3 w-full" size="lg" onClick={goNext}>
+              {isLastPhase ? "Next Piece" : "Next"}
+              <ChevronRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          )}
+          {phaseCorrect && isLastPhase && isLastPiece && (
+            <Button className="mt-3 w-full" size="lg" onClick={goNext}>
+              Finish Course
+              <ArrowRight className="h-4 w-4" />
+            </Button>
           )}
 
           <div className="mt-3 space-y-2">
